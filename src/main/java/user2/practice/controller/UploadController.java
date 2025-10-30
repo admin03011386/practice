@@ -1,0 +1,29 @@
+package user2.practice.controller;
+
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+import user2.practice.pojo.Result;
+import user2.practice.utils.AliyunOSSOperator;
+
+@Slf4j
+@RestController
+public class UploadController {
+    @Autowired
+    private AliyunOSSOperator aliyunOSSOperator;
+
+    @PostMapping("/upload")
+    public Result upload(MultipartFile file) throws Exception {
+        log.info("文件上传:{}",file.getOriginalFilename());
+
+        //将文件交给OSS存储服务
+        String url = aliyunOSSOperator.upload(file.getOriginalFilename(), file.getBytes());
+        log.info("文件上传成功:{}",url);
+
+        return Result.success(url);
+
+    }
+
+}
